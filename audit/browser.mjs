@@ -1,0 +1,32 @@
+import {chromium} from 'playwright';import{readFile,writeFile,mkdir}from'node:fs/promises';import{createServer}from'node:http';import{resolve}from'node:path';
+const out=resolve('audit-output'),html=await readFile(resolve(out,'Holy_Bible_Round15_Immersive.html'));let server=createServer((req,res)=>{if(req.url.split('?')[0]!='/'){res.writeHead(404);return res.end();}res.setHeader('Content-Type','text/html; charset=utf-8');res.end(html);});await new Promise(r=>server.listen(0,'127.0.0.1',r));const url='http://127.0.0.1:'+server.address().port+'/';
+const browser=await chromium.launch({headless:true,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});const report={tests:[],errors:[],samples:[]};
+async function check(name,pass,detail=null){report.tests.push({name,passed:!!pass,detail});console.log(JSON.stringify(report.tests.at(-1)));await writeFile(resolve(out,'browser-audit.json'),JSON.stringify(report,null,2));}
+try{
+ const page=await browser.newPage({viewport:{width:1280,height:900},deviceScaleFactor:1});page.on('pageerror',e=>report.errors.push(String(e)));await page.goto(url,{waitUntil:'domcontentloaded',timeout:90000});await page.waitForFunction(()=>typeof window.CelestialShared==='object',{timeout:60000});
+ await check('Parent reader initialized',true);
+ await check('Initial Scripture displayed',await page.locator('#verse-area .verse').count()>0);
+ await page.evaluate(()=>document.getElementById('scripture-city-launcher').click());
+ const locator=page.locator('#scripture-city-frame');await locator.waitFor({state:'visible',timeout:60000});const frame=await (await locator.elementHandle()).contentFrame();await frame.waitForFunction(()=>window.SpatialCityApp?.state?.ready&&!!SpatialCityApp.activeScene,null,{timeout:120000});
+ const snapshot=()=>frame.evaluate(()=>({book:SpatialCityApp.state.book,chapter:SpatialCityApp.state.chapter,verse:SpatialCityApp.state.verse,ready:SpatialCityApp.state.ready,menu:SpatialCityApp.worldMenu.open,card:!document.getElementById('scene-reading').hidden,walk:SpatialCityApp.state.walkMode,key:SpatialCityApp.activeSceneKey}));
+ const click=id=>frame.evaluate(id=>document.getElementById(id).click(),id);
+ const clean=async()=>{let s=await snapshot();return !s.menu&&!s.card;};
+ await check('Embedded City initialized',true,await snapshot());
+ let counts=await frame.evaluate(()=>({chapters:Object.keys(SpatialCityApp.model.byKey).length,books:new Set(Object.keys(SpatialCityApp.model.byKey).map(k=>k.split('|')[0])).size,refs:SpatialCityApp.storyIndex.refs.length}));await check('Complete Bible chapter index',counts.chapters===1189&&counts.books===66,counts);
+ async function scene(b,c,v){await frame.evaluate(([b,c,v])=>SpatialCityApp.openChapter(b,c,v,'chapter'),[b,c,v]);await frame.waitForFunction(([b,c])=>SpatialCityApp.state.ready&&SpatialCityApp.activeSceneKey?.startsWith(b+'|'+c+'|chapter'),[b,c],{timeout:90000});await page.waitForTimeout(250);}
+ await scene('Genesis',1,1);await check('Genesis scene does not summon tools',await clean(),await snapshot());
+ await click('scene-reading-toggle');await check('Explicit read card opens',(await snapshot()).card);await click('scene-reading-hide');await check('Explicit read card closes',!(await snapshot()).card);
+ await frame.evaluate(()=>SpatialCityApp.selectReadingVerse(2,true));await check('Verse change keeps card closed',await clean());
+ await click('world-menu-toggle');await check('Explicit World Menu opens',(await snapshot()).menu);await click('world-menu-close');await check('World Menu closes',await clean());
+ await click('immersive-toggle');await check('Clean view activates',await frame.locator('#stage').evaluate(e=>e.classList.contains('immersive-clean')));await page.screenshot({path:resolve(out,'desktop-genesis.png'),timeout:60000});await click('immersive-toggle');await check('Clean view restores tools',!await frame.locator('#stage').evaluate(e=>e.classList.contains('immersive-clean')));
+ await frame.evaluate(()=>SpatialCityApp.startWalk());await frame.waitForFunction(()=>SpatialCityApp.state.walkMode,null,{timeout:45000});let pos=await frame.evaluate(()=>SpatialCityApp.walkPosition);await frame.locator('#city-canvas').focus();await page.keyboard.down('w');try{await frame.waitForFunction(s=>{const p=SpatialCityApp.walkPosition;return p&&Math.hypot(p.x-s.x,p.z-s.z)>.12},pos,{timeout:18000});await check('Real keyboard walking',true);}catch(e){await check('Real keyboard walking',false,String(e));}finally{await page.keyboard.up('w');}
+ await check('Walking leaves tools closed',await clean(),await snapshot());
+ const canvas=frame.locator('#city-canvas');const rect=await canvas.boundingBox();if(rect){const x=rect.x+rect.width*.55,y=rect.y+rect.height*.55;await page.mouse.move(x,y);await page.mouse.down();await page.mouse.move(x+65,y+20,{steps:5});await page.mouse.up();await check('Walking drag leaves overlays closed',await clean());}
+ await page.setViewportSize({width:390,height:844});await page.waitForTimeout(500);await check('Mobile stage is usable',await frame.evaluate(()=>{let r=document.getElementById('city-canvas').getBoundingClientRect();return r.width>200&&r.height>250&&r.right<=innerWidth+2}));await page.screenshot({path:resolve(out,'mobile-walking.png'),timeout:60000});
+ await frame.evaluate(()=>SpatialCityApp.exitWalk());await page.setViewportSize({width:1280,height:900});
+ for(const [book,ch,v] of [['Exodus',14,21],['1 Kings',6,1],['Jonah',1,17],['Matthew',14,22],['John',19,17],['Acts',2,1],['Revelation',21,2]]){try{await scene(book,ch,v);let s=await snapshot();await check(book+' '+ch+' renders without unsolicited tools',await clean(),s);report.samples.push(s);if(['Exodus','John','Revelation'].includes(book))await page.screenshot({path:resolve(out,book.toLowerCase()+'-'+ch+'.png'),timeout:60000});}catch(e){await check(book+' '+ch+' scene',false,String(e));}}
+ // Verify the parent can return to Scripture and navigate to City again.
+ await page.evaluate(()=>document.getElementById('scripture-city-close').click());await check('City closes back to Bible',await page.locator('#scripture-city-shell').evaluate(e=>e.hidden));
+ await check('No uncaught page exceptions',report.errors.length===0,report.errors.slice(0,15));
+}catch(e){await check('Browser audit aborted',false,String(e));}finally{await browser.close();server.close();await writeFile(resolve(out,'browser-audit.json'),JSON.stringify(report,null,2));}
+if(report.tests.some(t=>!t.passed))process.exitCode=1;

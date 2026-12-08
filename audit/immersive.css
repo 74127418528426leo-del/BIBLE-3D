@@ -1,0 +1,23 @@
+<style id="round15-immersive-polish">
+/* Calm, accessible controls with a cinematic visual hierarchy. No changes to scene evidence. */
+#world-toolbar{gap:6px;align-items:center;pointer-events:none;max-width:calc(100% - 74px - env(safe-area-inset-right,0px))}#world-toolbar>*{pointer-events:auto}
+#world-toolbar button,#scene-fullscreen,#scene-reading-toggle,#scene-audit-toggle{border-radius:12px;background:linear-gradient(155deg,#182a36f2,#0c1722e8);color:#f8e8c4;border:1px solid #d8bc846b;box-shadow:0 3px 12px #020a1470;font-weight:650;letter-spacing:.015em}
+#world-toolbar button:hover,#scene-fullscreen:hover,#scene-reading-toggle:hover{background:#324551;border-color:#efd49b}
+#world-toolbar button:focus-visible,#scene-fullscreen:focus-visible,#scene-reading-toggle:focus-visible{outline:2px solid #ffe2a1;outline-offset:2px}
+#world-menu{border-radius:18px;border-color:#ddbc8170;background:linear-gradient(160deg,#13232cfa,#07151ffa);box-shadow:0 20px 65px #0009}
+#world-menu .world-menu-head h2{font-family:Georgia,serif;font-size:clamp(20px,3vw,28px);color:#f8e9c6}
+#world-menu-tabs button[aria-selected=true]{background:#d9b77a;color:#13212a;border-color:#f5dca3}
+#scene-reading{background:linear-gradient(145deg,#0c1924f7,#1f303bf5);border-color:#d6bb8088;border-radius:15px;box-shadow:0 12px 32px #0007}
+#scene-reading-text{font-family:Georgia,'Times New Roman',serif;line-height:1.55;color:#fff3d8}
+#scene-reading-toggle{min-height:40px}
+#passage-notice{pointer-events:none;border-radius:12px;max-width:min(440px,calc(100% - 28px))}
+#walk-status{pointer-events:none!important;max-height:44px;overflow:hidden;background:#0a1721c7;border-radius:9px;color:#e6ded0}
+#stage #city-canvas{touch-action:none;outline-offset:-3px}
+#stage.immersive-clean #scene-labels,#stage.immersive-clean .scene-heading,#stage.immersive-clean #story-source,#stage.immersive-clean #chapter-cinema,#stage.immersive-clean #atlas-guide,#stage.immersive-clean #scene-audit-toggle,#stage.immersive-clean #walk-status,#stage.immersive-clean #post-reading-controls,#stage.immersive-clean #moment-bar{display:none!important}
+#stage.immersive-clean #world-toolbar button:not(#world-menu-toggle):not(#immersive-toggle){display:none!important}#stage.immersive-clean #world-first-person-slot{display:none!important}
+#immersive-toggle[aria-pressed=true]{background:#d6b97f;color:#14222b;border-color:#f3daa1}
+#immersion-help{position:absolute;z-index:5;bottom:12px;left:50%;transform:translateX(-50%);padding:6px 12px;border-radius:30px;background:#081721ac;color:#f1e3ca;font:11px/1.35 system-ui,sans-serif;white-space:nowrap;pointer-events:none;max-width:95%;overflow:hidden;text-overflow:ellipsis}
+body.walk-active #immersion-help,#stage.world-menu-open #immersion-help,#stage.immersive-clean #immersion-help{display:none}
+@media(max-width:650px){#world-toolbar{max-width:calc(100% - 62px);gap:4px}#world-toolbar button,#world-toolbar #fullscreen-first-person-walk{font-size:11px;padding:6px 9px;min-height:44px}#immersion-help{display:none}#scene-reading-toggle{min-height:44px}}
+@media(prefers-reduced-motion:reduce){#stage *{scroll-behavior:auto!important}}
+</style>

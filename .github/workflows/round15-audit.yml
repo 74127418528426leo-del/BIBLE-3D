@@ -1,0 +1,32 @@
+name: Bible Round 15 - immersive world VM audit
+on:
+  push:
+    branches: [round15-immersive-audit-20261208]
+    paths: ['audit/**', '.github/workflows/round15-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Reproduce exact attached HTML and verify preservation
+        run: python3 audit/patch.py
+      - name: Install browser
+        run: |
+          npm install --no-audit --no-fund --no-save playwright@1.51.1
+          npx playwright install --with-deps chromium
+      - name: Run real browser interaction and Scripture navigation audit
+        run: node audit/browser.mjs
+      - name: Upload HTML, audit results and rendered screenshots
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: bible-round15-audit
+          path: audit-output/
+          if-no-files-found: warn
+          retention-days: 14
