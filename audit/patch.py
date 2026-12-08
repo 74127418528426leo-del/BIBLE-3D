@@ -25,6 +25,7 @@ css=Path("audit/immersive.css").read_text().rstrip("\n")
 js=Path("audit/immersive.js").read_text().rstrip("\n")
 assert city.count("</head>")==1 and city.count("</body>")==1
 city=city.replace("</head>",css+"</head>").replace("</body>",js+"</body>")
+assert hashlib.sha256(city.encode()).hexdigest()=="a561d0e53ddea9cfc202fb0e451cd71a3e52a5deae6ce959452b8b2fc8905b76"
 encoded=base64.b64encode(gzip.compress(json.dumps(city,ensure_ascii=False,separators=(",",":")).encode(),compresslevel=9,mtime=0)).decode()
 result=html[:m.start(2)]+encoded+html[m.end(2):]
 result=result.replace("<title>THE HOLY BIBLE</title>","<title>THE HOLY BIBLE</title>\n<!-- Round 15: opt-in reader, uninterrupted world travel, deliberate exhibit selection, accessible clean-view controls. Scripture and other compressed modules unchanged. -->",1)
@@ -42,9 +43,15 @@ for k,v in new.items():
   if k.startswith("scripture-city-book-cache-"):
    data=json.loads(raw)
    counts[k]=len(data["chapters"])
+  elif k=="bible-gz-data":
+   header,body=raw.split(b"\n",1)
+   index=json.loads(header);book_total=chapter_total=verse_total=0
+   for entry in index:
+    name,start,end=entry[:3];data=json.loads(body[start:end]);book_total+=1;chapter_total+=len(data);verse_total+=sum(len(verses) for verses in data.values())
+   assert (book_total,chapter_total,verse_total)==(66,1189,31102)
   elif k not in ("complete-study-code","xref63-gz"):
    json.loads(raw)
 assert len(counts)==66 and sum(counts.values())==1189,(len(counts),sum(counts.values()))
-report={"source_blob":"82a6ef86cc18aa77e167948a3474e8914b23f3ca","embedded_payloads":len(old),"unchanged_payloads":len(old)-1,"book_caches":len(counts),"cached_chapters":sum(counts.values()),"city_sha256":hashlib.sha256(city.encode()).hexdigest(),"output_sha256":hashlib.sha256(result.encode()).hexdigest()}
+report={"source_blob":"82a6ef86cc18aa77e167948a3474e8914b23f3ca","embedded_payloads":len(old),"unchanged_payloads":len(old)-1,"book_caches":len(counts),"cached_chapters":sum(counts.values()),"scripture_books":book_total,"scripture_chapters":chapter_total,"scripture_verses":verse_total,"city_sha256":hashlib.sha256(city.encode()).hexdigest(),"output_sha256":hashlib.sha256(result.encode()).hexdigest()}
 (out/"static.json").write_text(json.dumps(report,indent=2))
 print(json.dumps(report,indent=2))
