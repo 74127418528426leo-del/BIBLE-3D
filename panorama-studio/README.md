@@ -37,3 +37,6 @@ python panorama-studio/studio.py scene.png --output output --frames 24 --hfov 90
 ```
 
 V2 verified: 24 JPEGs at 1080×1920; 15° yaw increments; 75° nominal neighboring angular overlap; exact rendering equality at yaw 0° and 360°; edge color MAE 24.6204 to 0; ZIP integrity and every frame SHA-256 checked. This is NOT a visual perfection certificate. The generated source is well below 8K, and a seam color fix does not establish matching geometry. Source angular calibration trades detail in the opposite direction for more natural foreground framing. Original artwork and full-resolution output were produced as local artifacts.
+
+## Current TikTok manual-swipe standard (supersedes the 24-view experimental default)
+Default: five unique views at 0, 72, 144, 216 and 288 degrees, followed by a byte-identical copy of the first at 360 degrees. Six full-screen portrait slides, five swipes. A nominal 90-degree horizontal field of view provides 18 degrees of overlap. Increase the count only when framing or visual continuity requires it. Four unique views can be used only with a wider field of view and visual approval. All unique-direction JPEG hashes must differ; otherwise export is rejected. The preview stops at the final slide to mimic a manual carousel. Hashes verify exact duplicates, not perceptual similarity, which still requires review.
