@@ -22,3 +22,18 @@ Outputs: numbered 1080×1920 JPEG sequence in ZIP, offline touch/drag preview HT
 5. Never equate passing numeric checks with artistic perfection. Keep rejected attempts and audit reports.
 
 No GPU or paid API is required for rendering. Generating new photorealistic source art is a separate operation; this tool does not claim to generate new 3D geometry from a single ordinary photo.
+
+## First scene experiment — December 10, 2026
+Foot-washing by the sea, generated as one 1774×887 panorama. Tested locally in two complete iterations.
+
+| Candidate | Horizontal FOV | Source angular calibration | Result |
+|---|---:|---:|---|
+| V1 | 110° | 1.0 | Wrap checks passed; visually stretched foreground |
+| V2 | 90° | 1.4 | Preferred compromise: less front distortion; softer opposite direction |
+
+Selected command:
+```sh
+python panorama-studio/studio.py scene.png --output output --frames 24 --hfov 90 --pitch -8 --source-zoom 1.4 --repair
+```
+
+V2 verified: 24 JPEGs at 1080×1920; 15° yaw increments; 75° nominal neighboring angular overlap; exact rendering equality at yaw 0° and 360°; edge color MAE 24.6204 to 0; ZIP integrity and every frame SHA-256 checked. This is NOT a visual perfection certificate. The generated source is well below 8K, and a seam color fix does not establish matching geometry. Source angular calibration trades detail in the opposite direction for more natural foreground framing. Original artwork and full-resolution output were produced as local artifacts.
