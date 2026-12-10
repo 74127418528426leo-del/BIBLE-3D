@@ -1,0 +1,115 @@
+{
+  "date": "2026-12-10",
+  "scene": "foot-washing",
+  "latest": "reconstructed/TikTok_360_reconstructed.zip",
+  "approved_geometry": "approved/six-tiktok-slides.zip",
+  "dimensions": [
+    1080,
+    1920
+  ],
+  "unique_slides": 5,
+  "total_slides": 6,
+  "manual_swipes": 5,
+  "closure": "byte-identical",
+  "assets": [
+    {
+      "path": "original/IMG_2166.png",
+      "conversation_file_id": "file_00000000dbfc81f59c0e3021e12e4770",
+      "bytes": 3824364,
+      "sha256": "c5cef3bb27363a4b2e920217e62d56c5ef270988bf94476910efc01b5b4ed430",
+      "github_binary_status": "not uploaded; in handoff ZIP"
+    },
+    {
+      "path": "original/IMG_2180.jpeg",
+      "conversation_file_id": "file_00000000137481f5ad7dc7aa67ed9f58",
+      "bytes": 42543,
+      "sha256": "a359dac9f3307c59f2c50b9c266aba9be94e6663c49170b70f081483cb8f0687",
+      "github_binary_status": "not uploaded; in handoff ZIP"
+    },
+    {
+      "path": "original/continuous-source.png",
+      "conversation_file_id": "file_000000009bac81f5be0d8684dee56272",
+      "bytes": 4050669,
+      "sha256": "bce5feff0fc72ac23ea5391cfe433674d42a4fdf62dd2512708d13b9c7e6b24d",
+      "github_binary_status": "not uploaded; in handoff ZIP"
+    },
+    {
+      "path": "approved/six-tiktok-slides.zip",
+      "conversation_file_id": "file_0000000001a081f5a8ed8db4a224c9e0",
+      "bytes": 19915700,
+      "sha256": "6410aa258377a676a0f199f2862e6f7eaebc6149e773550bf79e76eb9c8f7696",
+      "github_binary_status": "not uploaded; in handoff ZIP"
+    },
+    {
+      "path": "hd/TikTok_360_HD.zip",
+      "conversation_file_id": "file_0000000021c881f5a80caa67fd41995a",
+      "bytes": 21984103,
+      "sha256": "78d22a6b0667148f44b2923683dd7f8b834589e5bf86dcec76e2dd64a972ab9c",
+      "github_binary_status": "not uploaded; in handoff ZIP"
+    },
+    {
+      "path": "reconstructed/TikTok_360_reconstructed.zip",
+      "conversation_file_id": "file_00000000ea6c81f59a1c6b4732bb555e",
+      "bytes": 25722145,
+      "sha256": "4db4dc32229879e1add9e222133366f3c78ac185bb6d60c76503891d74a63dc4",
+      "github_binary_status": "not uploaded; in handoff ZIP"
+    },
+    {
+      "path": "reconstructed/joined-preview.jpg",
+      "conversation_file_id": "file_00000000247081f5b8172018f35f7f34",
+      "bytes": 532370,
+      "sha256": "e4b32c923f39857d8f4f83990aeb69f048db55a6ab97e49cb00d20822ca2abce",
+      "github_binary_status": "not uploaded; in handoff ZIP"
+    },
+    {
+      "path": "reconstructed/face-comparison.png",
+      "conversation_file_id": "file_00000000855081f59d9c5e4217efdc35",
+      "bytes": 297157,
+      "sha256": "915a4bf78c585ec32e745004566cdca96eb6dc371564566e7ce878d5a2c0a5be",
+      "github_binary_status": "not uploaded; in handoff ZIP"
+    },
+    {
+      "path": "references/01.png",
+      "conversation_file_id": "file_00000000738c81f58c48b6421992dafa",
+      "bytes": 3811596,
+      "sha256": "fef1587ed58bf17080979db9a21ab8408bc80aff6aba4c90a510c30dfce64a2a",
+      "github_binary_status": "not uploaded; in handoff ZIP"
+    },
+    {
+      "path": "references/02.png",
+      "conversation_file_id": "file_00000000b1a481f597daa62de569ec45",
+      "bytes": 3645377,
+      "sha256": "57d593b84fe5bfa97bc85d65f0b28620d265fcd97e1aacafecdf5f4fa49764ce",
+      "github_binary_status": "not uploaded; in handoff ZIP"
+    },
+    {
+      "path": "references/03.png",
+      "conversation_file_id": "file_00000000508481f5af3be245a7ce400d",
+      "bytes": 3751853,
+      "sha256": "d962728d796e55dca21be2c65e49e9505345ec2a5a33a2cea37c055f0916a5eb",
+      "github_binary_status": "not uploaded; in handoff ZIP"
+    },
+    {
+      "path": "references/04.png",
+      "conversation_file_id": "file_00000000239881f5b4f73f0991f4a55c",
+      "bytes": 3893283,
+      "sha256": "bd449c995dffcb2dfd2b10152ffeca92af6ae2c1d518f95058593f574d75702d",
+      "github_binary_status": "not uploaded; in handoff ZIP"
+    },
+    {
+      "path": "references/05.png",
+      "conversation_file_id": "file_000000005a1c81f58c9ad32ae836b80d",
+      "bytes": 4132548,
+      "sha256": "c375c4c2b9802cc606cc336e00d530451478f9a87e0f59866025b1e375552608",
+      "github_binary_status": "not uploaded; in handoff ZIP"
+    }
+  ],
+  "latest_slide_sha256": [
+    "aad8ba1afc0a35277aca7a2a76bdec184da90069677c7b8446478e821d248ade",
+    "1e4eb5d3dc8ea9de8605bb33b69c9fdce53cd87bb7ebfef31b6ca7eeb0ec29fc",
+    "bcd823c1fa47cf4c2dcf5ff2133790b1494d42d02be3e6d8fab92d5658fa638e",
+    "4489e368c3188494ac50fb3311d7c0f9205832f74c9b07afea251f75042cde5e",
+    "2280aa72edbdfd2d22197b569a2f09ee50a5318c4365ed2ff26c5dd37fc00f81",
+    "aad8ba1afc0a35277aca7a2a76bdec184da90069677c7b8446478e821d248ade"
+  ]
+}
