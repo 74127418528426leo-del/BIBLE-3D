@@ -21,6 +21,27 @@ def repair(a, fraction=.035):
         x[:,-1-i]+=w*delta
     return np.clip(np.rint(x),0,255).astype(np.uint8)
 
+def calibrate(source, scale):
+    """Globally rescale spherical angular distances about the front direction.
+
+    This is an optional artistic correction for generated panoramas, not 3D
+    reconstruction. Scale 1 leaves the panorama unchanged. Larger values make
+    front subjects smaller in angle and expand the opposite direction.
+    """
+    if scale == 1: return source
+    h,w=source.shape[:2]
+    lon,lat=np.meshgrid((np.arange(w,dtype=np.float32)+.5)/w*2*np.pi-np.pi,
+                        np.pi/2-(np.arange(h,dtype=np.float32)+.5)/h*np.pi)
+    x=np.cos(lat)*np.sin(lon); y=np.sin(lat); z=np.cos(lat)*np.cos(lon)
+    theta=np.arctan2(np.hypot(x,y),z)
+    corrected=2*np.arctan(scale*np.tan(theta/2))
+    f=np.sin(corrected)/np.maximum(np.hypot(x,y),1e-8)
+    X=x*f; Y=y*f; Z=np.cos(corrected)
+    u=(np.arctan2(X,Z)/(2*np.pi)+.5)*w-.5
+    v=(.5-np.arctan2(Y,np.hypot(X,Z))/np.pi)*h-.5
+    return cv2.remap(source,(u%w).astype(np.float32),np.clip(v,0,h-1).astype(np.float32),
+                     cv2.INTER_LINEAR,borderMode=cv2.BORDER_WRAP)
+
 class Camera:
     def __init__(self, width, height, hfov, pitch):
         f=width/2/math.tan(math.radians(hfov/2))
@@ -54,14 +75,16 @@ view.addEventListener('pointerdown',e=>{last=e.clientX;acc=0;view.setPointerCapt
 </script></html>""".replace("DATA",data)
 
 def run(args):
-    if not 4<=args.frames<=35 or not 20<=args.hfov<=125 or not -45<=args.pitch<=45:
-        raise ValueError("frames 4–35, horizontal FOV 20–125, pitch ±45 required")
+    if not 4<=args.frames<=35 or not 20<=args.hfov<=125 or not -45<=args.pitch<=45 or not 1<=args.source_zoom<=2.5:
+        raise ValueError("frames 4–35, horizontal FOV 20–125, pitch ±45, source zoom 1–2.5 required")
     source=np.asarray(ImageOps.exif_transpose(Image.open(args.input)).convert("RGB"))
     h,w=source.shape[:2]
     if abs(w/h-2)>.02: raise ValueError("Source must be 2:1 equirectangular, not a collage or normal photograph.")
     out=Path(args.output); out.mkdir(parents=True,exist_ok=True)
     before=seam(source)
     fixed=repair(source) if args.repair else source
+    fixed=calibrate(fixed,args.source_zoom)
+    if args.repair: fixed=repair(fixed)
     after=seam(fixed)
     Image.fromarray(fixed).save(out/"panorama.png")
     cam=Camera(1080,1920,args.hfov,args.pitch)
@@ -79,7 +102,7 @@ def run(args):
     step=360/args.frames
     report={"source_size":[w,h],"output_size":[1080,1920],"frames":args.frames,
             "step_deg":step,"horizontal_fov_deg":args.hfov,"pitch_deg":args.pitch,"start_yaw_deg":start,
-            "fixed_camera":True,"loop_pixel_exact":loop,"seam_mae_before":before,"seam_mae_after":after,
+            "fixed_camera":True,"source_zoom":args.source_zoom,"loop_pixel_exact":loop,"seam_mae_before":before,"seam_mae_after":after,
             "angular_overlap_deg":args.hfov-step,"source_angular_samples_per_degree":w/360,
             "quality_gate":{"wrap_math":loop,"edge_color_continuity":after<=2,"angular_overlap":args.hfov>step,
                             "source_resolution_8k":w>=7680,"visual_review":"REQUIRED: seam structure, subject framing, geometry, and generated details are not certified by pixel checks."},
@@ -105,5 +128,6 @@ if __name__=="__main__":
     p.add_argument("input");p.add_argument("--output",default="output")
     p.add_argument("--frames",type=int,default=24);p.add_argument("--hfov",type=float,default=110)
     p.add_argument("--pitch",type=float,default=-10);p.add_argument("--yaw",type=float,default=0)
+    p.add_argument("--source-zoom",type=float,default=1.0,help="Optional global angular calibration, not 3D reconstruction.")
     p.add_argument("--repair",action="store_true",help="Apply mild wrap-edge color correction; review the seam visually.")
     run(p.parse_args())
