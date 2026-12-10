@@ -1,6 +1,6 @@
 # AI continuation — read first
 
-**Current approved project standard and scene history:** [Foot-washing AI handoff](archive/foot-washing/HANDOFF.md). [Visual reference](archive/foot-washing/visual-reference.svg) · [Exact asset manifest](archive/foot-washing/manifest.json).
+**Current approved project standard and scene history:** [Foot-washing AI handoff](archive/foot-washing/HANDOFF.md). [Full-resolution visual reference and import status](archive/foot-washing/VISUAL_REFERENCE.md) · [Exact asset manifest](archive/foot-washing/manifest.json).
 
 The approved TikTok format uses five non-overlapping directional images plus one exact closing copy. Do not use the older overlap/perspective experiments as the final visual standard. The handoff documents the user's quality requirements, the AI reconstruction workflow, and remaining limitations. The full-resolution image assets are packaged separately and are not yet committed; the embedded preview is a thumbnail, not an HD master.
 
