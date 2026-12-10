@@ -70,13 +70,13 @@ def viewer(frames, manifest):
     return """<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Panorama Studio • swipe preview</title><style>
 *{box-sizing:border-box}body{margin:0;background:#101417;color:#f3f3f3;font:15px system-ui;text-align:center}main{max-width:560px;margin:auto;padding:12px}h1{font-size:20px;margin:6px}p{color:#aab5bd;margin:8px}#view{width:min(100%,45vh);aspect-ratio:9/16;object-fit:cover;border-radius:14px;touch-action:none;user-select:none;background:#222}button{padding:10px 20px;border:1px solid #52636c;border-radius:10px;background:#23313a;color:white;font:inherit}input{width:90%;accent-color:#7fdbca}#angle{font-variant-numeric:tabular-nums}</style><main><h1>Panorama Studio</h1><p>Swipe left to look right. Your position stays fixed.</p><img id="view" draggable="false" alt="Current panorama direction"><p id="angle" aria-live="polite"></p><input id="range" type="range" min="0" value="0" aria-label="Direction"><p><button id="prev">← Left</button> <button id="next">Right →</button></p><p>Full 360° • fixed camera • offline preview</p></main><script>
 const frames=DATA,view=document.querySelector('#view'),range=document.querySelector('#range'),angle=document.querySelector('#angle');let i=0,last=null,acc=0;
-range.max=frames.length-1;function show(n){i=(n+frames.length)%frames.length;view.src=frames[i];range.value=i;angle.textContent=(i*360/frames.length).toFixed(1)+'° · '+(i+1)+' / '+frames.length;}
+range.max=frames.length-1;function show(n){i=Math.max(0,Math.min(frames.length-1,n));view.src=frames[i];range.value=i;angle.textContent=(i*360/(frames.length-1)).toFixed(1)+'° · '+(i+1)+' / '+frames.length;}
 view.addEventListener('pointerdown',e=>{last=e.clientX;acc=0;view.setPointerCapture(e.pointerId)});view.addEventListener('pointermove',e=>{if(last===null)return;acc+=last-e.clientX;last=e.clientX;while(Math.abs(acc)>=22){let d=Math.sign(acc);show(i+d);acc-=d*22}});for(const n of ['pointerup','pointercancel','lostpointercapture'])view.addEventListener(n,()=>last=null);range.oninput=()=>show(+range.value);document.querySelector('#prev').onclick=()=>show(i-1);document.querySelector('#next').onclick=()=>show(i+1);document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft')show(i-1)});show(0);
 </script></html>""".replace("DATA",data)
 
 def run(args):
-    if not 4<=args.frames<=35 or not 20<=args.hfov<=125 or not -45<=args.pitch<=45 or not 1<=args.source_zoom<=2.5:
-        raise ValueError("frames 4–35, horizontal FOV 20–125, pitch ±45, source zoom 1–2.5 required")
+    if not 4<=args.frames<=34 or not 20<=args.hfov<=125 or not -45<=args.pitch<=45 or not 1<=args.source_zoom<=2.5:
+        raise ValueError("unique directions 4–34, horizontal FOV 20–125, pitch ±45, source zoom 1–2.5 required")
     source=np.asarray(ImageOps.exif_transpose(Image.open(args.input)).convert("RGB"))
     h,w=source.shape[:2]
     if abs(w/h-2)>.02: raise ValueError("Source must be 2:1 equirectangular, not a collage or normal photograph.")
@@ -100,7 +100,17 @@ def run(args):
         frames.append((name,raw)); previews.append(jpg(small.render(fixed,start+angle),85))
         manifest.append({"file":name,"relative_yaw_deg":angle,"absolute_yaw_deg":(start+angle)%360,"sha256":hashlib.sha256(raw).hexdigest()})
     step=360/args.frames
-    report={"source_size":[w,h],"output_size":[1080,1920],"frames":args.frames,
+    if args.hfov <= step:
+        raise ValueError("Adjacent views must overlap; increase view count or horizontal FOV.")
+    unique_hashes={m["sha256"] for m in manifest}
+    if len(unique_hashes)!=args.frames:
+        raise ValueError("Duplicate directional slides detected; export rejected.")
+    # The closing image is intentionally a byte-identical copy of slide one.
+    name=f"{args.frames+1:02d}_360.00deg.jpg"
+    frames.append((name,frames[0][1]))
+    previews.append(previews[0])
+    manifest.append({**manifest[0],"file":name,"relative_yaw_deg":360.0})
+    report={"source_size":[w,h],"output_size":[1080,1920],"frames":len(frames),"unique_views":args.frames,"swipes":args.frames,"closing_matches_first":True,"all_directional_views_unique":True,
             "step_deg":step,"horizontal_fov_deg":args.hfov,"pitch_deg":args.pitch,"start_yaw_deg":start,
             "fixed_camera":True,"source_zoom":args.source_zoom,"loop_pixel_exact":loop,"seam_mae_before":before,"seam_mae_after":after,
             "angular_overlap_deg":args.hfov-step,"source_angular_samples_per_degree":w/360,
@@ -112,7 +122,7 @@ def run(args):
     with zipfile.ZipFile(out/"tiktok-frames.zip","w",zipfile.ZIP_STORED) as z:
         for name,raw in frames:z.writestr(name,raw)
         z.write(out/"report.json","report.json")
-    cols=6; rows=math.ceil(args.frames/cols)
+    cols=min(6,len(frames)); rows=math.ceil(len(frames)/cols)
     sheet=Image.new("RGB",(cols*180,rows*344),"#13191d")
     d=ImageDraw.Draw(sheet)
     for i,(name,raw) in enumerate(frames):
@@ -126,7 +136,7 @@ def run(args):
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("input");p.add_argument("--output",default="output")
-    p.add_argument("--frames",type=int,default=24);p.add_argument("--hfov",type=float,default=110)
+    p.add_argument("--frames",type=int,default=5,help="Unique directions; one matching closing slide is appended.");p.add_argument("--hfov",type=float,default=90)
     p.add_argument("--pitch",type=float,default=-10);p.add_argument("--yaw",type=float,default=0)
     p.add_argument("--source-zoom",type=float,default=1.0,help="Optional global angular calibration, not 3D reconstruction.")
     p.add_argument("--repair",action="store_true",help="Apply mild wrap-edge color correction; review the seam visually.")
