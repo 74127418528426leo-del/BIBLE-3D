@@ -1,0 +1,13 @@
+{
+  "native_patch_size": [
+    1532,
+    1027
+  ],
+  "target_region": [
+    1850,
+    1240
+  ],
+  "mean_flow_px": 0.8107660412788391,
+  "mean_lowpass_difference": 0.020156225189566612,
+  "all_edges_locked": true
+}

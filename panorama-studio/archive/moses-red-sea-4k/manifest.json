@@ -1,0 +1,616 @@
+{
+  "schema_version": 1,
+  "scene": "Moses parting the Red Sea",
+  "passage": "Exodus 14:21–22 (KJV)",
+  "date": "2026-12-11",
+  "repository": "74127418528426leo-del/BIBLE-3D",
+  "branch": "panorama-studio",
+  "delivery_standard": {
+    "unique_directions": 8,
+    "total_pngs": 9,
+    "dimensions": [
+      2160,
+      3840
+    ],
+    "aspect_ratio": "9:16",
+    "intended_yaw_centers_deg": [
+      0,
+      45,
+      90,
+      135,
+      180,
+      225,
+      270,
+      315,
+      360
+    ],
+    "closing": "byte-identical copy of first",
+    "non_overlapping_export": true,
+    "caption_max_hashtags": 5
+  },
+  "original_exports": {
+    "images": [
+      {
+        "archive_name": "01.png",
+        "delivered_filename": "Moses_Red_Sea_360_4K_01.png",
+        "bytes": 11736402,
+        "sha256": "4d6dbf2f8b9cfa1ec753ca8a9e8438261e624b74f411d7144aa9ebcf2feb45ef",
+        "git_blob_sha": "04dadad0290f3c76cc67dfeb9c901b4907b8aaad",
+        "dimensions": [
+          2160,
+          3840
+        ]
+      },
+      {
+        "archive_name": "02.png",
+        "delivered_filename": "Moses_Red_Sea_360_4K_02.png",
+        "bytes": 12202872,
+        "sha256": "5b6fb76a1f080ec42e7b400c70814cef0486a9fd24f6b31dc3027d9d775c6503",
+        "git_blob_sha": "02e748312bbb17cdc3aed9ac26448ca4e503c770",
+        "dimensions": [
+          2160,
+          3840
+        ]
+      },
+      {
+        "archive_name": "03.png",
+        "delivered_filename": "Moses_Red_Sea_360_4K_03.png",
+        "bytes": 12237014,
+        "sha256": "c41af0faf386f21a0616c74ead1051d6031b0796291969f692f00be07b6054ad",
+        "git_blob_sha": "8be9e1db239da5e81af694ae696ce99045717486",
+        "dimensions": [
+          2160,
+          3840
+        ]
+      },
+      {
+        "archive_name": "04.png",
+        "delivered_filename": "Moses_Red_Sea_360_4K_04.png",
+        "bytes": 11795474,
+        "sha256": "784a982f3d16b4cd487183bf7eba6e716054310ff6ccb14bb8569eb1a748c63a",
+        "git_blob_sha": "b4107a2eb8a65518290f4a7d49f7f059fc73d73c",
+        "dimensions": [
+          2160,
+          3840
+        ]
+      },
+      {
+        "archive_name": "05.png",
+        "delivered_filename": "Moses_Red_Sea_360_4K_05.png",
+        "bytes": 10235751,
+        "sha256": "0db79bf519f4fa8f5caba6555aed19bea95f939468a0fb9ef34f4cfad2e018c8",
+        "git_blob_sha": "3043580808b249e240755556c1f0d21eb34c702d",
+        "dimensions": [
+          2160,
+          3840
+        ]
+      },
+      {
+        "archive_name": "06.png",
+        "delivered_filename": "Moses_Red_Sea_360_4K_06.png",
+        "bytes": 11379419,
+        "sha256": "ecdd67f09705c861f354a4d49bb90bfc22856e16015d6b689c509a0fb1d3e460",
+        "git_blob_sha": "80dd259e9cb7fa3e18e6a197717ed59de5631ff2",
+        "dimensions": [
+          2160,
+          3840
+        ]
+      },
+      {
+        "archive_name": "07.png",
+        "delivered_filename": "Moses_Red_Sea_360_4K_07.png",
+        "bytes": 12294484,
+        "sha256": "bacf08d02e24eb904b2a2126d8517ef8ed38da952b037f2776dcd1771e48e1e9",
+        "git_blob_sha": "bbf819cbb01b46864c9b1c6d5ff43500acde8122",
+        "dimensions": [
+          2160,
+          3840
+        ]
+      },
+      {
+        "archive_name": "08.png",
+        "delivered_filename": "Moses_Red_Sea_360_4K_08.png",
+        "bytes": 12947278,
+        "sha256": "358f429b64ca8944c99eb01f73df2471b43da30b35a0505f308801a55c18b79e",
+        "git_blob_sha": "0eab810922bc6bcf5275af05a39533c7ba648741",
+        "dimensions": [
+          2160,
+          3840
+        ]
+      },
+      {
+        "archive_name": "09.png",
+        "delivered_filename": "Moses_Red_Sea_360_4K_09.png",
+        "bytes": 11736402,
+        "sha256": "4d6dbf2f8b9cfa1ec753ca8a9e8438261e624b74f411d7144aa9ebcf2feb45ef",
+        "git_blob_sha": "04dadad0290f3c76cc67dfeb9c901b4907b8aaad",
+        "dimensions": [
+          2160,
+          3840
+        ]
+      }
+    ],
+    "zip": {
+      "filename": "Moses_Red_Sea_360_4K_9_Images.zip",
+      "bytes": 106565910,
+      "sha256": "8288e5f84efed205bfcd0111c39a7c54a22b826954ce929e6f99dccbc31bd4f4",
+      "storage": "Original saved in user's private saved files; not committed as a single GitHub file because >100 MiB. Recreate ordered archive using pack_verified.py; regenerated ZIP metadata/hash may differ while original members match."
+    }
+  },
+  "storage_exception_08": {
+    "direct_path": "images/08.png",
+    "direct_lossless_pixel_identical": true,
+    "original_bytes": 12947278,
+    "original_sha256": "358f429b64ca8944c99eb01f73df2471b43da30b35a0505f308801a55c18b79e",
+    "original_git_blob_sha": "0eab810922bc6bcf5275af05a39533c7ba648741",
+    "pixel_sha256": "e3ab1a7b868d7da257e4bbb3f28c60b86d03afe257c7b2279f06ddb8fe3fb917",
+    "ordered_original_parts": [
+      "originals/08.png.part01",
+      "originals/08.png.part02"
+    ],
+    "reason": "Original PNG exceeded connected API single-request transport limit. Direct PNG was losslessly recompressed and verified to have exactly identical RGB pixels; original byte stream preserved verbatim."
+  },
+  "committed_assets": [
+    {
+      "path": "images/01.png",
+      "bytes": 11736402,
+      "sha256": "4d6dbf2f8b9cfa1ec753ca8a9e8438261e624b74f411d7144aa9ebcf2feb45ef",
+      "git_blob_sha": "04dadad0290f3c76cc67dfeb9c901b4907b8aaad",
+      "role": "authoritative final lossless TikTok image",
+      "dimensions": [
+        2160,
+        3840
+      ]
+    },
+    {
+      "path": "images/02.png",
+      "bytes": 12202872,
+      "sha256": "5b6fb76a1f080ec42e7b400c70814cef0486a9fd24f6b31dc3027d9d775c6503",
+      "git_blob_sha": "02e748312bbb17cdc3aed9ac26448ca4e503c770",
+      "role": "authoritative final lossless TikTok image",
+      "dimensions": [
+        2160,
+        3840
+      ]
+    },
+    {
+      "path": "images/03.png",
+      "bytes": 12237014,
+      "sha256": "c41af0faf386f21a0616c74ead1051d6031b0796291969f692f00be07b6054ad",
+      "git_blob_sha": "8be9e1db239da5e81af694ae696ce99045717486",
+      "role": "authoritative final lossless TikTok image",
+      "dimensions": [
+        2160,
+        3840
+      ]
+    },
+    {
+      "path": "images/04.png",
+      "bytes": 11795474,
+      "sha256": "784a982f3d16b4cd487183bf7eba6e716054310ff6ccb14bb8569eb1a748c63a",
+      "git_blob_sha": "b4107a2eb8a65518290f4a7d49f7f059fc73d73c",
+      "role": "authoritative final lossless TikTok image",
+      "dimensions": [
+        2160,
+        3840
+      ]
+    },
+    {
+      "path": "images/05.png",
+      "bytes": 10235751,
+      "sha256": "0db79bf519f4fa8f5caba6555aed19bea95f939468a0fb9ef34f4cfad2e018c8",
+      "git_blob_sha": "3043580808b249e240755556c1f0d21eb34c702d",
+      "role": "authoritative final lossless TikTok image",
+      "dimensions": [
+        2160,
+        3840
+      ]
+    },
+    {
+      "path": "images/06.png",
+      "bytes": 11379419,
+      "sha256": "ecdd67f09705c861f354a4d49bb90bfc22856e16015d6b689c509a0fb1d3e460",
+      "git_blob_sha": "80dd259e9cb7fa3e18e6a197717ed59de5631ff2",
+      "role": "authoritative final lossless TikTok image",
+      "dimensions": [
+        2160,
+        3840
+      ]
+    },
+    {
+      "path": "images/07.png",
+      "bytes": 12294484,
+      "sha256": "bacf08d02e24eb904b2a2126d8517ef8ed38da952b037f2776dcd1771e48e1e9",
+      "git_blob_sha": "bbf819cbb01b46864c9b1c6d5ff43500acde8122",
+      "role": "authoritative final lossless TikTok image",
+      "dimensions": [
+        2160,
+        3840
+      ]
+    },
+    {
+      "path": "images/09.png",
+      "bytes": 11736402,
+      "sha256": "4d6dbf2f8b9cfa1ec753ca8a9e8438261e624b74f411d7144aa9ebcf2feb45ef",
+      "git_blob_sha": "04dadad0290f3c76cc67dfeb9c901b4907b8aaad",
+      "role": "authoritative final lossless TikTok image",
+      "dimensions": [
+        2160,
+        3840
+      ]
+    },
+    {
+      "path": "images/preview.jpg",
+      "bytes": 847785,
+      "sha256": "7225ff1aad304171c1019263254f822844a7c1a8c719bab6ccc8331fc3181edf",
+      "git_blob_sha": "7ed7eeb1955f44d03a116796d7506f7b40069b39",
+      "role": "visual sweep preview only, not master",
+      "dimensions": [
+        2160,
+        427
+      ]
+    },
+    {
+      "path": "work_moses_4k/base/front_photo.png",
+      "bytes": 3496206,
+      "sha256": "2cb6d5a4416db782c2a189ae1c16784bba294fceedd3ff5119085e1eeba6e492",
+      "git_blob_sha": "a9b93e5ae763c5b8b02acedff1f2f07b984dd6cb",
+      "role": "source panorama or exact generation input",
+      "dimensions": [
+        2103,
+        748
+      ]
+    },
+    {
+      "path": "work_moses_4k/base/rear_photo.png",
+      "bytes": 3341223,
+      "sha256": "a36b87a45335a29f00ae0c56acedef9634a271103b9734e15d87382019febceb",
+      "git_blob_sha": "227d95e7bb2dfabcf40e67b5b2c1c9777944240e",
+      "role": "source panorama or exact generation input",
+      "dimensions": [
+        2103,
+        748
+      ]
+    },
+    {
+      "path": "work_moses_4k/base/front_photo_preview.jpg",
+      "bytes": 393366,
+      "sha256": "f6403c6666f87fb212552231bdf8d25663d557e3b48cba0bad913b4f2dee3077",
+      "git_blob_sha": "41604e8a5d922fcae306549214389cd76af80edc",
+      "role": "source panorama or exact generation input",
+      "dimensions": [
+        1406,
+        500
+      ]
+    },
+    {
+      "path": "work_moses_4k/base/rear_template_preview.jpg",
+      "bytes": 266567,
+      "sha256": "a08c85fc003c8a44f52a53e574f07d6c4625be6256b93f0f3812dc227f6f3dec",
+      "git_blob_sha": "39c779b312817139a37fabe6ab7dd224e8d2c85c",
+      "role": "source panorama or exact generation input",
+      "dimensions": [
+        1400,
+        499
+      ]
+    },
+    {
+      "path": "work_moses_4k/refs/01.png",
+      "bytes": 3307665,
+      "sha256": "dc8ea6e2660739e724d9fbd0396e26f8b0b92d084bceafb974e34f78748df84f",
+      "git_blob_sha": "0d746b68e2f028e54b451d8b057fae4fedd878a3",
+      "role": "native photographic detail reference",
+      "dimensions": [
+        941,
+        1672
+      ]
+    },
+    {
+      "path": "work_moses_4k/refs/02.png",
+      "bytes": 3671050,
+      "sha256": "011cc6a927ec760acbaadbb8e2f3bed6ed3370f62e5f96e59c894ab43f02ade5",
+      "git_blob_sha": "8bdc357b7f4cb0d73353d3fe24520b6eadef137f",
+      "role": "native photographic detail reference",
+      "dimensions": [
+        941,
+        1672
+      ]
+    },
+    {
+      "path": "work_moses_4k/refs/03.png",
+      "bytes": 3648430,
+      "sha256": "46e2d0d87e31832fc93c56825d39e44a43433d2e35a377cd505aadc6370394a9",
+      "git_blob_sha": "ccbda791c9b6283a6d308ce555984a3fc6c6d089",
+      "role": "native photographic detail reference",
+      "dimensions": [
+        941,
+        1672
+      ]
+    },
+    {
+      "path": "work_moses_4k/refs/04.png",
+      "bytes": 3508750,
+      "sha256": "a9d596b7f05a18a0d6a3a4aa8b16c7c6d374b2b9cb4081a56f92d2177526cf7a",
+      "git_blob_sha": "426b64dec27efe89c1ded5996fbfb3f79403d41b",
+      "role": "native photographic detail reference",
+      "dimensions": [
+        941,
+        1672
+      ]
+    },
+    {
+      "path": "work_moses_4k/refs/05.png",
+      "bytes": 2910192,
+      "sha256": "114e23af933307075c07b1a86dff128e47dc84ef969b6122826d380252b71ac8",
+      "git_blob_sha": "73a1beb2ceecef097aa6529e89942d906db21318",
+      "role": "native photographic detail reference",
+      "dimensions": [
+        941,
+        1672
+      ]
+    },
+    {
+      "path": "work_moses_4k/refs/06.png",
+      "bytes": 3420735,
+      "sha256": "faaa883776932b56847a962c90c2cc62c4e9ccfb9cf474a7209e6d99a9d2aec1",
+      "git_blob_sha": "0ac97d9547b062267baf14349ceeef9e7726ae38",
+      "role": "native photographic detail reference",
+      "dimensions": [
+        941,
+        1672
+      ]
+    },
+    {
+      "path": "work_moses_4k/refs/07.png",
+      "bytes": 3645370,
+      "sha256": "51f22705f0c52e3dd1c35a4430244fda2c8e2adc926c5d301c1fdbce06dfdfe4",
+      "git_blob_sha": "da1df3caee28078f14ea0c73c44f7a0ad88bf5f4",
+      "role": "native photographic detail reference",
+      "dimensions": [
+        941,
+        1672
+      ]
+    },
+    {
+      "path": "work_moses_4k/refs/08.png",
+      "bytes": 3829250,
+      "sha256": "1834d96f6c1dd3ef0ecfb631cdb94a036eaf8c37fcd2777f7eb83859d4aeb1db",
+      "git_blob_sha": "eb056b8840832076eca6c4957955093b5e87228b",
+      "role": "native photographic detail reference",
+      "dimensions": [
+        941,
+        1672
+      ]
+    },
+    {
+      "path": "work_moses_4k/refs/patch_01_base.png",
+      "bytes": 3169951,
+      "sha256": "a87d8af173670a3cdc40d247ec02e26a8b6f795b3f9ac379dbcbfbe6ef56f1c0",
+      "git_blob_sha": "87151cf37c7f0b2656f785803eb5e979432f0f9d",
+      "role": "exact local-detail generation input or result",
+      "dimensions": [
+        1500,
+        1380
+      ]
+    },
+    {
+      "path": "work_moses_4k/refs/patch_05_base.png",
+      "bytes": 3281765,
+      "sha256": "5c1c5b9132ff4631150a11450eb3b6878d498eb6a5c2ac03617e246effefe641",
+      "git_blob_sha": "447a9aa211efbcd9ad8acde949edab5d5c6d343c",
+      "role": "exact local-detail generation input or result",
+      "dimensions": [
+        1850,
+        1240
+      ]
+    },
+    {
+      "path": "work_moses_4k/refs/patch_01_detail.png",
+      "bytes": 3626674,
+      "sha256": "9c0dc1ec039c18567d9e2130d04ccc4fb2929972cf8bb0faf47354fa42acfbe3",
+      "git_blob_sha": "d794e0a6a83fa13fdc726c0fc11bbcee736f7778",
+      "role": "exact local-detail generation input or result",
+      "dimensions": [
+        1308,
+        1202
+      ]
+    },
+    {
+      "path": "work_moses_4k/refs/patch_05_detail.png",
+      "bytes": 3201758,
+      "sha256": "179db7437d3f1d7e5520f49f0c263b02d9ce978d4307acca72de0e731f2a532f",
+      "git_blob_sha": "cf1d8d2ed7a0a366acf6e13a90c950142de1b0fc",
+      "role": "exact local-detail generation input or result",
+      "dimensions": [
+        1532,
+        1027
+      ]
+    },
+    {
+      "path": "work_moses_4k/guide/spatial_layout.blend",
+      "bytes": 6621520,
+      "sha256": "5d84aa25f91df393b38157b5add5688e4ac6c5a39bc1a439e3d461c4f81773aa",
+      "git_blob_sha": "804f8123939d2154cb146b0598c852c752fac184",
+      "role": "fixed-eye 3D guide, not final photographic image"
+    },
+    {
+      "path": "work_moses_4k/guide/fixed_eye_sphere.png",
+      "bytes": 8863414,
+      "sha256": "fb7280de5a7bf319706b525d559d29371ea2e6f827d4e79c708ea442fc60d6fa",
+      "git_blob_sha": "a5024fceabfca182609dc99f0a3000a4bf981444",
+      "role": "fixed-eye 3D guide, not final photographic image",
+      "dimensions": [
+        3072,
+        1536
+      ]
+    },
+    {
+      "path": "work_moses_4k/guide/front_half_guide.png",
+      "bytes": 3419522,
+      "sha256": "c278a3d76ea030ee319c94decc8a2bb817f6082fbc320495c4e4a11031214565",
+      "git_blob_sha": "67d7ef2e89c74d21a00c92bb36cc1df8cccf406b",
+      "role": "fixed-eye 3D guide, not final photographic image",
+      "dimensions": [
+        2250,
+        800
+      ]
+    },
+    {
+      "path": "work_moses_4k/guide/rear_half_guide.png",
+      "bytes": 3248952,
+      "sha256": "db936a2e187e7071e192cf0100495834f2dc078f8a115f7aa576b439abde0243",
+      "git_blob_sha": "e0640f47c07d8ee75e3e7560b6de2cff9dff8da1",
+      "role": "fixed-eye 3D guide, not final photographic image",
+      "dimensions": [
+        2250,
+        800
+      ]
+    },
+    {
+      "path": "work_moses_4k/guide/front_preview.jpg",
+      "bytes": 235250,
+      "sha256": "dc9de12de4cd773baa9b8f87356bd17478fa7d7523f95e12d31119e07ff1b597",
+      "git_blob_sha": "c61828eeae1453fd9742f33546e67c18b3ead918",
+      "role": "fixed-eye 3D guide, not final photographic image",
+      "dimensions": [
+        1406,
+        500
+      ]
+    },
+    {
+      "path": "work_moses_4k/guide/rear_preview.jpg",
+      "bytes": 217403,
+      "sha256": "6507f55cc2f69f7b6f1823d4d7ae9548d4ba1e0053d95dcd1a4a230186f95af3",
+      "git_blob_sha": "153824e6ac89d04345cea57d02689f64d5ced4fd",
+      "role": "fixed-eye 3D guide, not final photographic image",
+      "dimensions": [
+        1406,
+        500
+      ]
+    },
+    {
+      "path": "work_moses_4k/guide/orientation_review.jpg",
+      "bytes": 202791,
+      "sha256": "dc9605e7274cf8f8ab59cdbd772954d05c4cd4ccdd711263796067ee694550a4",
+      "git_blob_sha": "fff1e8d5f4255c5fd10a0f61d5c85f4654c70ff0",
+      "role": "fixed-eye 3D guide, not final photographic image",
+      "dimensions": [
+        900,
+        800
+      ]
+    },
+    {
+      "path": "references/previous_style_reference.png",
+      "bytes": 3441144,
+      "sha256": "b88f087f81ba228bbba19c15e9e1cf21bb0e467ecf282c56ac705f11be9ef2e2",
+      "git_blob_sha": "fd502f1578fac4f2414e0fa811aa41eb97902dd9",
+      "role": "full original photorealistic style reference",
+      "dimensions": [
+        2103,
+        748
+      ]
+    },
+    {
+      "path": "audit/all_eight_joins.jpg",
+      "bytes": 1150922,
+      "sha256": "28dfa939053f352a95ba98656fc35b0403c222ff70ebf5d23ba8fbeaa02f5294",
+      "git_blob_sha": "da9ce2a69f243892e0d6443ad3127e68eab7981b",
+      "role": "visual quality inspection evidence",
+      "dimensions": [
+        1536,
+        960
+      ]
+    },
+    {
+      "path": "audit/100percent_detail_review.jpg",
+      "bytes": 749554,
+      "sha256": "b6dbfc5c3fe3925ff3f4ccdefe2c32fd959333232ac3f5c900a0dee742425cf1",
+      "git_blob_sha": "a5b21d26b889ae25c20baaf355957e19859d3076",
+      "role": "visual quality inspection evidence",
+      "dimensions": [
+        1280,
+        800
+      ]
+    },
+    {
+      "path": "audit/face_review.jpg",
+      "bytes": 376153,
+      "sha256": "450f7f9ae8f8cf06aa482b119c355149c19e7b6120937171022fb8b45c5b9192",
+      "git_blob_sha": "2f9d71320d68b5242b117494502533b8fa15594e",
+      "role": "intermediate close-up inspection before final close-up patches and flow correction; use 100percent_detail_review.jpg for final review",
+      "dimensions": [
+        1000,
+        630
+      ]
+    },
+    {
+      "path": "images/08.png",
+      "role": "losslessly recompressed, pixel-identical 4K slide for direct GitHub viewing",
+      "bytes": 12353819,
+      "sha256": "88fd5ecacc25b5ab748d62641029d2ffa367ceb266bef640e4325d1239e13537",
+      "git_blob_sha": "8583170f692cbc08098a2164a37f322aa7ebfc7d",
+      "dimensions": [
+        2160,
+        3840
+      ],
+      "pixel_sha256": "e3ab1a7b868d7da257e4bbb3f28c60b86d03afe257c7b2279f06ddb8fe3fb917",
+      "original_sha256": "358f429b64ca8944c99eb01f73df2471b43da30b35a0505f308801a55c18b79e",
+      "original_bytes": 12947278
+    },
+    {
+      "path": "originals/08.png.part01",
+      "role": "exact original image 08 byte stream part, concatenate in order",
+      "bytes": 6473639,
+      "sha256": "ba0efdf0a15caa2c4d16ef0a71c6d1e78315846c3b2a1e93fcc551caecefee4b",
+      "git_blob_sha": "6f95c8316c992c1a15597d2d5b28ea34bb7932ac"
+    },
+    {
+      "path": "originals/08.png.part02",
+      "role": "exact original image 08 byte stream part, concatenate in order",
+      "bytes": 6473639,
+      "sha256": "033fa3591bec775dc37cca715884e9a059393477c4420c386a31725eaa2aadc8",
+      "git_blob_sha": "8a3b5e14acf84a3ab52f4a418b81968a993681ea"
+    }
+  ],
+  "source_native_detail": {
+    "base_halves": [
+      2103,
+      748
+    ],
+    "direction_references": [
+      941,
+      1672
+    ],
+    "extra_patches": {
+      "01": [
+        1308,
+        1202
+      ],
+      "05": [
+        1532,
+        1027
+      ]
+    },
+    "geometry_guide": "fixed 1.64m camera, actual 360-degree guide, output artistic not calibrated spherical photograph"
+  },
+  "verification": {
+    "original_export": "audit/export_report.json",
+    "join_audit": "audit/all_eight_joins.jpg",
+    "final_zoom": "audit/100percent_detail_review.jpg",
+    "all_original_png_hashes_verified": true,
+    "native_4k_claim": false,
+    "committed_png_verifier": "audit/committed_images_verification.json",
+    "fresh_reproduction_test": "audit/reproduction_verification.json",
+    "fresh_reproduction_original_png_hashes_matched": 9,
+    "fresh_reproduction_all_nine_byte_identical": true
+  },
+  "reproduction": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "Pillow": "13.0.0",
+    "Blender": "4.3.2",
+    "script": "reproduce.sh",
+    "exact_original_recovery": "pack_verified.py"
+  }
+}

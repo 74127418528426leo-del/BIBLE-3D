@@ -1,0 +1,15 @@
+{
+  "source_native": [
+    941,
+    1672
+  ],
+  "final_dimensions": [
+    2160,
+    3840
+  ],
+  "mean_flow_px_at_1080": 0.37997642159461975,
+  "max_flow_px_at_1080": 1.4342725276947021,
+  "mean_lowpass_difference": 0.021542154252529144,
+  "locked_columns_each_side": 27,
+  "seconds": 9.45815634727478
+}

@@ -1,0 +1,111 @@
+{
+  "deliverable": "9-slide portrait 4K artistic 360-degree sweep",
+  "source_guide_camera_origin_m": [
+    0,
+    0,
+    1.64
+  ],
+  "guide_yaw_centres_deg": [
+    0,
+    45,
+    90,
+    135,
+    180,
+    225,
+    270,
+    315
+  ],
+  "guide_angular_separation_deg": 45,
+  "unique_views": 8,
+  "total_slides": 9,
+  "dimensions": [
+    2160,
+    3840
+  ],
+  "master_dimensions": [
+    17280,
+    3840
+  ],
+  "identical_first_last": true,
+  "zero_export_overlap": true,
+  "edges_locked_to_single_cyclic_master": 27,
+  "boundary_mean_abs_rgb_difference": [
+    2.262065972222222,
+    1.9839409722222223,
+    2.0314236111111112,
+    2.3336805555555555,
+    1.9840277777777777,
+    2.3300347222222224,
+    2.059201388888889,
+    1.9573784722222223
+  ],
+  "source_half_native": [
+    2103,
+    748
+  ],
+  "direction_detail_native": [
+    941,
+    1672
+  ],
+  "extra_native_patches": {
+    "01": [
+      1308,
+      1202
+    ],
+    "05": [
+      1532,
+      1027
+    ]
+  },
+  "native_quality_note": "UHD pixel dimensions are verified, but detail is AI-reconstructed/resampled, not native whole-frame camera capture; final artwork is constrained to a 360 guide but not a geometrically certified spherical photograph.",
+  "zip_integrity": true,
+  "files": [
+    {
+      "file": "Moses_Red_Sea_360_4K_01.png",
+      "bytes": 11736402,
+      "sha256": "4d6dbf2f8b9cfa1ec753ca8a9e8438261e624b74f411d7144aa9ebcf2feb45ef"
+    },
+    {
+      "file": "Moses_Red_Sea_360_4K_02.png",
+      "bytes": 12202872,
+      "sha256": "5b6fb76a1f080ec42e7b400c70814cef0486a9fd24f6b31dc3027d9d775c6503"
+    },
+    {
+      "file": "Moses_Red_Sea_360_4K_03.png",
+      "bytes": 12237014,
+      "sha256": "c41af0faf386f21a0616c74ead1051d6031b0796291969f692f00be07b6054ad"
+    },
+    {
+      "file": "Moses_Red_Sea_360_4K_04.png",
+      "bytes": 11795474,
+      "sha256": "784a982f3d16b4cd487183bf7eba6e716054310ff6ccb14bb8569eb1a748c63a"
+    },
+    {
+      "file": "Moses_Red_Sea_360_4K_05.png",
+      "bytes": 10235751,
+      "sha256": "0db79bf519f4fa8f5caba6555aed19bea95f939468a0fb9ef34f4cfad2e018c8"
+    },
+    {
+      "file": "Moses_Red_Sea_360_4K_06.png",
+      "bytes": 11379419,
+      "sha256": "ecdd67f09705c861f354a4d49bb90bfc22856e16015d6b689c509a0fb1d3e460"
+    },
+    {
+      "file": "Moses_Red_Sea_360_4K_07.png",
+      "bytes": 12294484,
+      "sha256": "bacf08d02e24eb904b2a2126d8517ef8ed38da952b037f2776dcd1771e48e1e9"
+    },
+    {
+      "file": "Moses_Red_Sea_360_4K_08.png",
+      "bytes": 12947278,
+      "sha256": "358f429b64ca8944c99eb01f73df2471b43da30b35a0505f308801a55c18b79e"
+    },
+    {
+      "file": "Moses_Red_Sea_360_4K_09.png",
+      "bytes": 11736402,
+      "sha256": "4d6dbf2f8b9cfa1ec753ca8a9e8438261e624b74f411d7144aa9ebcf2feb45ef"
+    }
+  ],
+  "zip_bytes": 106565910,
+  "zip_sha256": "8288e5f84efed205bfcd0111c39a7c54a22b826954ce929e6f99dccbc31bd4f4"
+}

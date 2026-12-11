@@ -1,0 +1,62 @@
+{
+  "method": "Fresh working-directory run of reproduce.sh using archived original source art and scripts, Python 3.12.16 / numpy 2.3.5 / scipy 1.17.0 / Pillow 13.0.0, JOBS=3",
+  "all_nine_byte_identical": true,
+  "matched": 9,
+  "files": [
+    {
+      "file": "01.png",
+      "expected_sha256": "4d6dbf2f8b9cfa1ec753ca8a9e8438261e624b74f411d7144aa9ebcf2feb45ef",
+      "reproduced_sha256": "4d6dbf2f8b9cfa1ec753ca8a9e8438261e624b74f411d7144aa9ebcf2feb45ef",
+      "byte_identical": true
+    },
+    {
+      "file": "02.png",
+      "expected_sha256": "5b6fb76a1f080ec42e7b400c70814cef0486a9fd24f6b31dc3027d9d775c6503",
+      "reproduced_sha256": "5b6fb76a1f080ec42e7b400c70814cef0486a9fd24f6b31dc3027d9d775c6503",
+      "byte_identical": true
+    },
+    {
+      "file": "03.png",
+      "expected_sha256": "c41af0faf386f21a0616c74ead1051d6031b0796291969f692f00be07b6054ad",
+      "reproduced_sha256": "c41af0faf386f21a0616c74ead1051d6031b0796291969f692f00be07b6054ad",
+      "byte_identical": true
+    },
+    {
+      "file": "04.png",
+      "expected_sha256": "784a982f3d16b4cd487183bf7eba6e716054310ff6ccb14bb8569eb1a748c63a",
+      "reproduced_sha256": "784a982f3d16b4cd487183bf7eba6e716054310ff6ccb14bb8569eb1a748c63a",
+      "byte_identical": true
+    },
+    {
+      "file": "05.png",
+      "expected_sha256": "0db79bf519f4fa8f5caba6555aed19bea95f939468a0fb9ef34f4cfad2e018c8",
+      "reproduced_sha256": "0db79bf519f4fa8f5caba6555aed19bea95f939468a0fb9ef34f4cfad2e018c8",
+      "byte_identical": true
+    },
+    {
+      "file": "06.png",
+      "expected_sha256": "ecdd67f09705c861f354a4d49bb90bfc22856e16015d6b689c509a0fb1d3e460",
+      "reproduced_sha256": "ecdd67f09705c861f354a4d49bb90bfc22856e16015d6b689c509a0fb1d3e460",
+      "byte_identical": true
+    },
+    {
+      "file": "07.png",
+      "expected_sha256": "bacf08d02e24eb904b2a2126d8517ef8ed38da952b037f2776dcd1771e48e1e9",
+      "reproduced_sha256": "bacf08d02e24eb904b2a2126d8517ef8ed38da952b037f2776dcd1771e48e1e9",
+      "byte_identical": true
+    },
+    {
+      "file": "08.png",
+      "expected_sha256": "358f429b64ca8944c99eb01f73df2471b43da30b35a0505f308801a55c18b79e",
+      "reproduced_sha256": "358f429b64ca8944c99eb01f73df2471b43da30b35a0505f308801a55c18b79e",
+      "byte_identical": true
+    },
+    {
+      "file": "09.png",
+      "expected_sha256": "4d6dbf2f8b9cfa1ec753ca8a9e8438261e624b74f411d7144aa9ebcf2feb45ef",
+      "reproduced_sha256": "4d6dbf2f8b9cfa1ec753ca8a9e8438261e624b74f411d7144aa9ebcf2feb45ef",
+      "byte_identical": true
+    }
+  ],
+  "note": "PNG byte reproducibility is environment-sensitive; committed original byte streams remain authoritative."
+}

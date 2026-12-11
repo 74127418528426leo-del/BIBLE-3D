@@ -1,0 +1,5 @@
+# Tested Python dependencies for the Dec 11 2026 4K archive
+numpy==2.3.5
+scipy==1.17.0
+Pillow==13.0.0
+# Blender 4.3.2 (optional for generating a new 3D scene guide; not needed to reproduce existing photographic outputs)

@@ -1,0 +1,81 @@
+{
+  "format": "TikTok manual-swipe artistic panorama",
+  "slides": 9,
+  "unique": 8,
+  "dimensions": [
+    2160,
+    3840
+  ],
+  "intended_yaw_step_deg": 45.0,
+  "closing_byte_identical": true,
+  "unique_pixel_hashes": true,
+  "edge_lock_verified": true,
+  "lock_columns_each_side": 27,
+  "join_mean_absolute_RGB_difference": [
+    2.2621,
+    1.9839,
+    2.0314,
+    2.3337,
+    1.984,
+    2.33,
+    2.0592,
+    1.9574
+  ],
+  "files": [
+    {
+      "file": "01.png",
+      "bytes": 11736402,
+      "sha256": "4d6dbf2f8b9cfa1ec753ca8a9e8438261e624b74f411d7144aa9ebcf2feb45ef",
+      "pixel_sha256": "a228f18f44debfa842dcec71f09c6b83ef809e9fa56aabc8fb9267452ab434f3"
+    },
+    {
+      "file": "02.png",
+      "bytes": 12202872,
+      "sha256": "5b6fb76a1f080ec42e7b400c70814cef0486a9fd24f6b31dc3027d9d775c6503",
+      "pixel_sha256": "2777b0424d1325fb10e1185e0599307f11b27a3ab407cb59d78a0db07c110ba3"
+    },
+    {
+      "file": "03.png",
+      "bytes": 12237014,
+      "sha256": "c41af0faf386f21a0616c74ead1051d6031b0796291969f692f00be07b6054ad",
+      "pixel_sha256": "a7ab9b331179c08562906521bb0e0325e4dbd4245a5afddf0cf1aa55a52b20de"
+    },
+    {
+      "file": "04.png",
+      "bytes": 11795474,
+      "sha256": "784a982f3d16b4cd487183bf7eba6e716054310ff6ccb14bb8569eb1a748c63a",
+      "pixel_sha256": "0930e8fcdf7fc738a28875d718f39d6b52164596f0dfc1ca4d9bc6a1ebfadf1a"
+    },
+    {
+      "file": "05.png",
+      "bytes": 10235751,
+      "sha256": "0db79bf519f4fa8f5caba6555aed19bea95f939468a0fb9ef34f4cfad2e018c8",
+      "pixel_sha256": "e2a83c8cdd0ad8a4572646d092b2134729d3e56e8ac3194482b15e0468e01a00"
+    },
+    {
+      "file": "06.png",
+      "bytes": 11379419,
+      "sha256": "ecdd67f09705c861f354a4d49bb90bfc22856e16015d6b689c509a0fb1d3e460",
+      "pixel_sha256": "673a03a197b36411ca6743d32652f94799a31e82eee70594b0d1f3551dc86ab3"
+    },
+    {
+      "file": "07.png",
+      "bytes": 12294484,
+      "sha256": "bacf08d02e24eb904b2a2126d8517ef8ed38da952b037f2776dcd1771e48e1e9",
+      "pixel_sha256": "a13e63ca7dfeb2b1dca867f01ac03b660bbaf44f3fd79ac70a1991cfeaa29b7f"
+    },
+    {
+      "file": "08.png",
+      "bytes": 12353819,
+      "sha256": "88fd5ecacc25b5ab748d62641029d2ffa367ceb266bef640e4325d1239e13537",
+      "pixel_sha256": "e3ab1a7b868d7da257e4bbb3f28c60b86d03afe257c7b2279f06ddb8fe3fb917"
+    },
+    {
+      "file": "09.png",
+      "bytes": 11736402,
+      "sha256": "4d6dbf2f8b9cfa1ec753ca8a9e8438261e624b74f411d7144aa9ebcf2feb45ef",
+      "pixel_sha256": "a228f18f44debfa842dcec71f09c6b83ef809e9fa56aabc8fb9267452ab434f3"
+    }
+  ],
+  "visual_review_required": "Inspect all joins, true rear/side directions, anatomy and detail; this audit does not prove spherical geometry, perceptual uniqueness or native 4K."
+}
