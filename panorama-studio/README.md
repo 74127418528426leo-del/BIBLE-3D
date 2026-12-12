@@ -1,6 +1,6 @@
 # Panorama Studio — AI continuation (read first)
 
-**Latest requested production standard — December 11, 2026**
+**Latest requested production standard — December 12, 2026**
 
 The user asked for a full-circle, extremely realistic **4K Bible TikTok post** workflow, then explicitly asked to save the latest project so future AI can create the next scene without relearning it from chat. When asked to make a new post, read these files first:
 
@@ -10,7 +10,12 @@ The user asked for a full-circle, extremely realistic **4K Bible TikTok post** w
 - [Full-resolution 4K images](archive/moses-red-sea-4k/images/) · [panoramic overview (preview only)](archive/moses-red-sea-4k/images/preview.jpg). Open the individual PNGs raw/download at native size; do not treat a thumbnail as an HD reference.
 - [Reusable post verifier](verify_post.py) · [tested Python dependencies](requirements-4k.txt).
 
-**Current default:** one realistic biblical scene, viewer stationary at eye level; eight distinct adjacent portrait images, 45° intended directions, plus a ninth **byte-identical** repeat of image 01; all 2160×3840 RGB lossless PNGs. No repeated middle scenes or exported overlap. Establish actual surrounding geometry (especially rear view) first; generate one continuous artwork, preserve its edges, restore believable photorealistic detail, verify and deliver the full ordered set/ZIP. A wide frontal scene merely looped does not satisfy the user. Caption: one relevant KJV verse, concise POV/swipe hook, maximum **five hashtags**. Keep the production website/main untouched.
+**When asked to make a post**, pick a fresh, moving passage and deliver all nine separate PNG links, an ordered ZIP, a preview, the combined view and a copy-ready caption together. Include a title, POV hook, swipe invitation, verified verse with reference and five distinct hashtags. A request for one correction or just the hashtags keeps that narrower scope.
+
+- [Lessons from the Good Shepherd and final checks](WORKFLOW_4K.md#8-good-shepherd-review-and-final-delivery) cover distorted animals, failed links and stale ZIPs.
+- [Delivery check](check_delivery.py) compares each final standalone image against its archived copy. Run [the tests](test_check_delivery.py) with `python3 -m unittest -v test_check_delivery` in this directory.
+
+**Current default:** one realistic biblical scene, viewer stationary at eye level; eight distinct adjacent portrait images, 45° intended directions, plus a ninth **byte-identical** repeat of image 01; all 2160×3840 RGB lossless PNGs. No repeated middle scenes or exported overlap. Establish actual surrounding geometry (especially rear view) first; generate one continuous artwork, preserve its edges, restore believable photorealistic detail, verify and deliver the full ordered set/ZIP. A wide frontal scene merely looped does not satisfy the user. Caption: one relevant KJV verse, concise POV/swipe hook, **five hashtags** by default. Keep the production website/main untouched.
 
 The Moses archive includes the actual 3D layout, photographic source halves, detail references, safe registration and export scripts, and verified full-quality final images. A fresh archive-only processing run reproduced all nine original PNGs byte-for-byte ([audit](archive/moses-red-sea-4k/audit/reproduction_verification.json)). Image 08 is stored as a lossless pixel-identical direct PNG plus the two exact original byte-stream parts; `pack_verified.py` reconstructs and validates every original PNG and the ordered ZIP. UHD pixel dimensions are verified; the artwork is AI-reconstructed from lower-native-resolution source images and is not a rigorously calibrated spherical photograph.
 

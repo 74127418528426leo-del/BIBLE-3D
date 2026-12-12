@@ -2,7 +2,7 @@
 
 ## 1. Contract for a new post
 
-The user's latest requested standard was established by the Moses/Red Sea project on December 11, 2026. The earlier six-slide experiment felt like only about 200° to the user. More crops of the same incomplete scene do not supply the missing physical directions.
+The Moses/Red Sea project established the format on December 11, 2026. The Good Shepherd review added the complete first delivery and animal checks on December 12. The earlier six-slide experiment felt like only about 200° to the user. More crops of the same incomplete scene do not supply the missing physical directions.
 
 - One continuous biblical event, seen through the eyes of a person actually standing there.
 - **Nine 9:16 PNGs at 2160 × 3840**: 01–08 are distinct adjacent directions (intended centers 0°, 45°, 90°, 135°, 180°, 225°, 270°, 315°); 09 is an exact byte-for-byte copy of 01.
@@ -65,16 +65,16 @@ For another scene, use a fresh archive and filenames. Record original native siz
 
 ## 6. Caption and delivery
 
-When the user asks for the caption, give one compelling ready-to-post draft:
+Include a title and one ready-to-paste caption with every new post, without waiting for a reminder. Respect a narrower or different brief.
 
 - POV hook placing the reader in the moment.
 - Short invitation to swipe / experience the 360° scene.
 - One relevant verse or excerpt from KJV with reference.
-- **Maximum 5 hashtags**, relevant to that scene.
+- **Five distinct hashtags** relevant to the scene by default. Verify the quotation and reference in the chosen translation. Keep creative lines outside quotation marks.
 
 Moses example: [CAPTION.md](archive/moses-red-sea-4k/CAPTION.md). Upload images 01 through 09 in that order to TikTok photo mode; do not add text on the images themselves. Creation/preview/export is not the same as posting publicly.
 
-Deliver the actual lossless images plus a ZIP and preview. Preserve high-resolution source art, any geometry guide, prompts, reproducible assembly scripts, and audit in the scene archive on `panorama-studio`. Verify the remote Git tree and exact blob hashes after committing. Keep old archives and the production branch untouched. If a transfer limit forces lossless re-encoding, verify pixel equality and preserve exact original bytes separately; describe it truthfully.
+Deliver the actual lossless images plus a ZIP and preview. When authorized to archive on GitHub, preserve high-resolution source art, any geometry guide, prompts, reproducible assembly scripts, and audit in the scene archive on `panorama-studio`. Verify the remote Git tree and exact blob hashes after committing. Keep old archives and the production branch untouched. If a transfer limit forces lossless re-encoding, verify pixel equality and preserve exact original bytes separately; describe it truthfully.
 
 ## 7. What not to repeat
 
@@ -85,3 +85,28 @@ Deliver the actual lossless images plus a ZIP and preview. Preserve high-resolut
 - Declaring mathematically correct 360° photography from aspect ratio, perfect artistic realism from pixel checks, or native 4K detail from export dimensions.
 
 The 2026-12-11 case is an artistic 360-style composite constrained by an actual fixed-camera 3D guide, not a rigorously calibrated spherical photograph. It is a practical reference for the user's desired experience.
+
+## 8. Good Shepherd review and final delivery
+
+### Review at the size people will zoom to
+
+In Luke 15:5 a grazing sheep in 06 had a head at both ends. Two smaller sheep had implausible legs. The lamb on the shepherd's shoulders needed its own limb check. The foreground animal crossing 05–06 was valid. A thumbnail and seam statistics missed the defects.
+
+1. Inventory visible people and animals in each of 01–08. Inspect foreground, middle distance, background and all eight joined borders at full resolution after the last detail pass. Mark actual occlusions and track subjects across cuts. Record a brief finding for each panel, even after fixing the central subject.
+2. For a sheep, trace a single head, neck, torso and rump. Trace four plausible legs to hooves, grass or a clear occlusion. Inspect carried animals separately. Look for a second head, merged neighbors, branching limbs and floating hooves. Apply species-appropriate anatomy to other animals.
+3. Trace human shoulders, elbows, wrists, grips, hips, knees, feet and weight. Check gaze and gestures against the event location. Check individual identities against the approved references. Follow the entire silhouette of any figure split across an edge.
+4. Fix confirmed defects locally in the latest full-size master. Use a screenshot only to locate them. Inspect the corrected crop, both neighbors and the complete loop again. Preserve previously accepted faces, edges and unaffected files. Recopy 01 to 09 if 01 changes. Rebuild all derived previews, combined view and archive from this same revision.
+
+### Check the precise files being handed over
+
+For a default English or Spanish post, after packaging with verify_post.py, run the following from the repository root using the real output paths. Python 3.11+ with Pillow and NumPy is required.
+
+```sh
+python3 panorama-studio/check_delivery.py final/images final/post.zip final/preview.jpg final/caption.txt > delivery.json
+```
+
+This reopens the final nine PNGs, checks their dimensions, uniqueness and exact closing copy, decodes the preview, checks caption structure, then reads each existing ZIP member in order and verifies CRC and SHA-256 against the loose file. The verifier checks file integrity. A human or visual model must separately check verse accuracy, preview contents, meaningful visual differences, anatomy, seams and download destinations. Adjust for explicit custom formats.
+
+**One answer for a new post** — include the title, complete copyable caption, all nine individual links in order, matching ZIP, preview and combined view. State the 4K export dimensions and any reconstruction limits briefly. No separate requests for the verse or hashtags should be necessary.
+
+Recheck every target in the current session, especially files 05 through 09. Prefer durable storage when available. If a transfer fails, recover the latest verified files, provide fresh working links and a tested backup, and state any temporary storage limit. Never offer an outdated bundle after a fix. Keep public posting separate from creation.

@@ -2,7 +2,7 @@
 
 Applies to this directory on the `panorama-studio` branch of `74127418528426leo-del/BIBLE-3D`.
 
-When the project owner asks for a Bible TikTok/360 post, read, in order:
+In the Bible/TikTok series, “make a post”, “make another post” or “hazme otro post” means complete the entire post in the first answer. Choose a fresh passage and scene unless specified. Honor explicit overrides and narrow requests such as a single repair. Read in order:
 
 1. [README.md](README.md) — current production standard and archive index.
 2. [WORKFLOW_4K.md](WORKFLOW_4K.md) — complete reusable scene workflow and mandatory quality gates.
@@ -15,7 +15,9 @@ When the project owner asks for a Bible TikTok/360 post, read, in order:
 
 Respect the user's preferences: realistic proportions and anatomy, sharp detail even on zoom, natural rich color, no fake CGI look, no labels/text/borders in images, and no duplicate middle views. Inspect the seams and important faces, hands, fabric and water at high magnification. Do not claim native 4K or rigorously calibrated spherical art when only UHD export dimensions and approximate photo reconstruction are verified.
 
-Caption, when needed: a strong first-person hook, a swipe instruction, one relevant KJV verse, and at most **five hashtags**. Do not publish externally without the user's instruction.
+**First delivery** includes a title, ready-to-paste POV hook, swipe invitation, one verified KJV quotation with reference, and **five distinct relevant hashtags**. Give nine separate numbered PNG links in order, matching ZIP, preview and combined view in that answer. Run [the delivery check](check_delivery.py) on the final revision. Verify each download destination, including 05–09. Only publish with permission.
+
+**Inspect every subject at full size**, including small and partial animals. Trace one head through the body to the rump, account for each leg, and check neighbors for fused anatomy. Review the [Good Shepherd example and delivery procedure](WORKFLOW_4K.md#8-good-shepherd-review-and-final-delivery) after detail restoration. A valid ZIP can still contain bad anatomy.
 
 Keep prior scene archives immutable. Put new scene assets, source prompts, scripts and audit under a new archive directory. Update the read-first index on the existing `panorama-studio` branch; **never modify production main or the public website** unless explicitly requested. Do not substitute thumbnails for full-resolution artwork.
 
